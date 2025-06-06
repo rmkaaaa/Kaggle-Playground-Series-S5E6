@@ -23,3 +23,6 @@ from sklearn.model_selection import train_test_split
 
 from sklearn.dummy import DummyClassifier
 from sklearn.tree import DecisionTreeClassifier
+
+TARGET = 'Fertilizer Name'
+METRIC = 'map3'
