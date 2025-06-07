@@ -51,3 +51,7 @@ def encode(x, other):
         for frame in (x, other):
             frame[col] = pd.Categorical(frame[col], categories=levels).codes
     return x, other
+
+
+def enrich(x):
+    return x.assign(total=x.Nitrogen + x.Potassium + x.Phosphorous, gap=x.Nitrogen - x.Potassium)
