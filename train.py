@@ -55,3 +55,7 @@ def encode(x, other):
 
 def enrich(x):
     return x.assign(total=x.Nitrogen + x.Potassium + x.Phosphorous, gap=x.Nitrogen - x.Potassium)
+
+
+def reference():
+    return DummyClassifier(strategy='prior')
