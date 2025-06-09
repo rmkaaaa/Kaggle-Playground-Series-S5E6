@@ -59,3 +59,8 @@ def enrich(x):
 
 def reference():
     return DummyClassifier(strategy='prior')
+
+
+def tree():
+    cls = DecisionTreeClassifier
+    return cls(max_depth=5, min_samples_leaf=25, random_state=SEED)
