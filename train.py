@@ -69,3 +69,5 @@ def tree():
 def boost():
     cls = HistGradientBoostingClassifier
     return cls(max_iter=70, max_leaf_nodes=23, l2_regularization=1, random_state=SEED, early_stopping=False)
+
+MODELS = {"constant": reference, "tree": tree, "boost": boost, "extended": boost}
