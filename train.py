@@ -64,3 +64,8 @@ def reference():
 def tree():
     cls = DecisionTreeClassifier
     return cls(max_depth=5, min_samples_leaf=25, random_state=SEED)
+
+
+def boost():
+    cls = HistGradientBoostingClassifier
+    return cls(max_iter=70, max_leaf_nodes=23, l2_regularization=1, random_state=SEED, early_stopping=False)
