@@ -76,3 +76,8 @@ MODELS = {"constant": reference, "tree": tree, "boost": boost, "extended": boost
 def top_three(model, x):
     order = np.argsort(-model.predict_proba(x), axis=1, kind="stable")
     return model.classes_[order[:, :3]]
+
+
+def map3(y, candidates):
+    hits = np.asarray(y)[:, None] == candidates
+    return (hits / np.arange(1, 4)).sum(axis=1).mean()
