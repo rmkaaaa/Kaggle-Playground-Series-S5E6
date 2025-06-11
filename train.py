@@ -90,3 +90,7 @@ def predict(name, x, y, other):
     model = MODELS[name]()
     model.fit(x, y)
     return top_three(model, other)
+
+
+def score(y, p):
+    return map3(y, p)
