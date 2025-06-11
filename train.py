@@ -81,3 +81,12 @@ def top_three(model, x):
 def map3(y, candidates):
     hits = np.asarray(y)[:, None] == candidates
     return (hits / np.arange(1, 4)).sum(axis=1).mean()
+
+
+def predict(name, x, y, other):
+    if name == 'extended':
+        x, other = (enrich(x), enrich(other))
+    x, other = encode(x, other)
+    model = MODELS[name]()
+    model.fit(x, y)
+    return top_three(model, other)
