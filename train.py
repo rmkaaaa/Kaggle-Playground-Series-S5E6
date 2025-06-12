@@ -94,3 +94,9 @@ def predict(name, x, y, other):
 
 def score(y, p):
     return map3(y, p)
+
+
+def evaluate(x, y):
+    a, b, c, d = train_test_split(x, y, test_size=0.2, random_state=SEED, stratify=y)
+    values = {name: score(d, predict(name, a, c, b)) for name in MODELS}
+    return pd.Series(values, name=METRIC)
