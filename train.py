@@ -105,3 +105,10 @@ def evaluate(x, y):
 def select(scores):
     finite(scores)
     return scores.idxmax()
+
+
+def export(sample, p):
+    sample[TARGET] = [' '.join(row) for row in p]
+    if sample[TARGET].isna().any():
+        raise ValueError('Incomplete predictions')
+    sample.to_csv('submission.csv', index=False)
