@@ -49,3 +49,6 @@ class Checks(unittest.TestCase):
 
     def test_training_size(self):
         self.assertTrue(len(x)==750000)
+
+    def test_target_exclusion(self):
+        self.assertTrue(t.TARGET not in t.split_target(x.copy(),t.read("test"))[0])
