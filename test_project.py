@@ -52,3 +52,6 @@ class Checks(unittest.TestCase):
 
     def test_target_exclusion(self):
         self.assertTrue(t.TARGET not in t.split_target(x.copy(),t.read("test"))[0])
+
+    def test_identifier_exclusion(self):
+        self.assertTrue("id" not in t.split_target(x.copy(),t.read("test"))[0])
