@@ -55,3 +55,6 @@ class Checks(unittest.TestCase):
 
     def test_identifier_exclusion(self):
         self.assertTrue("id" not in t.split_target(x.copy(),t.read("test"))[0])
+
+    def test_valid_winner(self):
+        self.assertTrue(t.select(s.iloc[:,0]) in t.MODELS)
