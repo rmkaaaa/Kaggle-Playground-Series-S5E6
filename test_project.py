@@ -61,3 +61,6 @@ class Checks(unittest.TestCase):
 
     def test_distinct_ranks(self):
         self.assertTrue(out.iloc[:,1].str.split().map(lambda v: len(set(v))==len(v)==3).all())
+
+    def test_second_place(self):
+        self.assertTrue(t.map3(["b"],np.array([["a","b","c"]]))==.5)
