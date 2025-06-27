@@ -58,3 +58,6 @@ class Checks(unittest.TestCase):
 
     def test_valid_winner(self):
         self.assertTrue(t.select(s.iloc[:,0]) in t.MODELS)
+
+    def test_distinct_ranks(self):
+        self.assertTrue(out.iloc[:,1].str.split().map(lambda v: len(set(v))==len(v)==3).all())
