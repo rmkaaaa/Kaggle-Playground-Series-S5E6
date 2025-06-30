@@ -12,4 +12,6 @@ Boosting reached MAP@3 of 0.31896 versus 0.27848 for the prior. Nutrient totals 
 
 [Results table](scores.csv)
 
+Для итогового прогноза выбран бустинг на исходных признаках.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
